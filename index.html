@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyFlow offers free tools to help students calculate grades, plan study sessions and practise SQL.">
+  <title>StudyFlow — Study smarter</title>
+  <style>
+    :root{--blue:#2563eb;--navy:#173b76;--pale:#eff6ff;--ink:#17243b;--muted:#64748b;--line:#e2e8f0;--white:#fff;--bg:#f8fbff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--navy);letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:21px}
+    nav{display:flex;gap:22px;align-items:center;color:#475569;font-size:.92rem}nav a:hover{color:var(--blue)}.nav-cta,.primary{background:var(--blue);color:white!important;padding:10px 16px;border-radius:10px;font-weight:650;border:0;cursor:pointer}
+    .hero{padding:76px 0 56px;background:linear-gradient(135deg,#eff6ff 0%,#fff 70%)}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}.eyebrow{display:inline-flex;background:#dbeafe;color:#1d4ed8;padding:6px 11px;border-radius:99px;font-size:.78rem;font-weight:700}.hero h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.08;letter-spacing:-2px;color:var(--navy);margin:18px 0}.hero p{font-size:1.08rem;color:var(--muted);max-width:560px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.secondary{padding:10px 16px;border:1px solid #cbd5e1;border-radius:10px;color:var(--navy);font-weight:650;background:#fff}.preview{background:#fff;border:1px solid #dbeafe;border-radius:22px;padding:22px;box-shadow:0 18px 45px #1e40af12}.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:6px}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini-card{background:#f8fbff;border:1px solid var(--line);padding:16px;border-radius:14px}.mini-icon{font-size:1.4rem}.mini-card strong{display:block;color:var(--navy);font-size:.9rem;margin-top:7px}.mini-card small{color:var(--muted)}
+    section.tools{padding:62px 0}.section-head{text-align:center;margin-bottom:30px}.section-head h2{color:var(--navy);font-size:2rem;margin:0 0 8px;letter-spacing:-.7px}.section-head p{color:var(--muted);margin:0}.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.tool{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 5px 18px #0f172a06}.tool.full{grid-column:1/-1}.tool h3{margin:7px 0 4px;color:var(--navy);font-size:1.15rem}.tool>p{margin:0 0 17px;color:var(--muted);font-size:.91rem}.tool-icon{width:42px;height:42px;background:var(--pale);border-radius:12px;display:grid;place-items:center;font-size:1.35rem}
+    label{display:block;font-size:.87rem;font-weight:650;color:#334155;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}button{font:inherit}.tool button{margin-top:13px}.result{margin-top:13px;padding:11px 13px;background:#eff6ff;border-radius:9px;color:var(--navy);font-weight:650;min-height:44px}.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.task-list{list-style:none;padding:0;margin:13px 0 0}.task-list li{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}.task-list li span{flex:1}.task-list button{margin:0;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#475569}.quiz-options{display:grid;gap:8px;margin-top:12px}.quiz-options button{text-align:left;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}.quiz-options button:hover{border-color:var(--blue);background:#f8fbff}.quiz-feedback{margin-top:10px;color:var(--navy);font-weight:650;min-height:24px}
+    footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;color:var(--muted);font-size:.88rem}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{font-size:.8rem;color:var(--muted);margin-top:10px}
+    @media(max-width:760px){.hero{padding:52px 0 42px}.hero-grid{grid-template-columns:1fr;gap:28px}nav{gap:12px;font-size:.82rem}nav a:not(.nav-cta){display:none}.tool-grid{grid-template-columns:1fr}.tool.full{grid-column:auto}.section-head h2{font-size:1.7rem}}
+    @media(max-width:420px){.wrap{width:min(100% - 26px,1100px)}.nav{height:64px}.brand{font-size:1.1rem}.nav-cta{padding:8px 11px}.row-fields{grid-template-columns:1fr}.hero h1{letter-spacing:-1.3px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a class="brand" href="#home"><span class="logo">⌂</span>StudyFlow</a>
+    <nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#about">About</a><a class="nav-cta" href="#tools">Explore tools</a></nav>
+  </div></header>
+  <main id="home">
+    <section class="hero"><div class="wrap hero-grid">
+      <div><span class="eyebrow">FREE STUDENT TOOLS</span><h1>Study smarter.<br>Stay organized.</h1><p>Simple, useful tools to help you keep track of your grades, prepare for exams and make the most of your study time.</p><div class="hero-actions"><a class="primary" href="#tools">Explore free tools</a><a class="secondary" href="#about">Learn about StudyFlow</a></div></div>
+      <div class="preview"><div class="preview-top"><strong style="color:var(--navy)">Your study space</strong><small style="color:#64748b"><span class="dot"></span>Ready to use</small></div><div class="mini-grid">
+        <div class="mini-card"><span class="mini-icon">🧮</span><strong>Grade Calculator</strong><small>Check your average</small></div>
+        <div class="mini-card"><span class="mini-icon">％</span><strong>Percentage</strong><small>Work it out quickly</small></div>
+        <div class="mini-card"><span class="mini-icon">⏳</span><strong>Exam Countdown</strong><small>Know how much time is left</small></div>
+        <div class="mini-card"><span class="mini-icon">📅</span><strong>Study Planner</strong><small>Organise your tasks</small></div>
+      </div></div>
+    </div></section>
+    <section class="tools" id="tools"><div class="wrap"><div class="section-head"><h2>Your free study toolkit</h2><p>Choose a tool and get started. No account needed.</p></div>
+      <div class="tool-grid">
+        <article class="tool"><div class="tool-icon">🧮</div><h3>Grade Calculator</h3><p>Calculate the average of your grades.</p>
+          <label for="grades">Enter grades, separated by commas</label><input id="grades" placeholder="Example: 14, 16, 12" inputmode="decimal"><button class="primary" id="gradeBtn">Calculate average</button><div class="result" id="gradeResult" aria-live="polite">Your average will appear here.</div>
+        </article>
+        <article class="tool"><div class="tool-icon">％</div><h3>Percentage Calculator</h3><p>Find what percentage one number is of another.</p>
+          <div class="row-fields"><div><label for="part">Part</label><input id="part" type="number" placeholder="25"></div><div><label for="whole">Whole</label><input id="whole" type="number" placeholder="100"></div></div><button class="primary" id="percentBtn">Calculate percentage</button><div class="result" id="percentResult" aria-live="polite">Your percentage will appear here.</div>
+        </article>
+        <article class="tool"><div class="tool-icon">⏳</div><h3>Exam Countdown</h3><p>See how many days remain until your exam.</p>
+          <label for="examDate">Choose your exam date</label><input id="examDate" type="date"><button class="primary" id="countBtn">Start countdown</button><div class="result" id="countResult" aria-live="polite">Your countdown will appear here.</div>
+        </article>
+        <article class="tool"><div class="tool-icon">📅</div><h3>Study Planner</h3><p>Add study tasks and tick them off when finished. Tasks are saved in this browser.</p>
+          <label for="taskInput">Study task</label><input id="taskInput" placeholder="Example: Revise SQL joins"><button class="primary" id="addTask">Add task</button><ul class="task-list" id="taskList"></ul><p class="notice">Your task list stays on this device and browser.</p>
+        </article>
+        <article class="tool full"><div class="tool-icon">🗄️</div><h3>SQL Practice</h3><p>Try a beginner SQL question and check your understanding.</p>
+          <strong id="question">Which SQL command is used to retrieve data from a table?</strong><div class="quiz-options" id="options"><button data-answer="wrong">INSERT</button><button data-answer="correct">SELECT</button><button data-answer="wrong">UPDATE</button><button data-answer="wrong">DELETE</button></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose an answer to check it.</div><button class="secondary" id="nextQuestion">Next question</button>
+        </article>
+      </div>
+    </div></section>
+    <section id="about" style="padding:0 0 58px"><div class="wrap" style="text-align:center;max-width:700px"><h2 style="color:var(--navy)">A little more focus. A little less stress.</h2><p style="color:var(--muted)">StudyFlow brings everyday study helpers together in one simple place. Our goal is to make useful student tools easy to access.</p></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span><strong style="color:var(--navy)">StudyFlow</strong> · Study smarter. Stay organized.</span><span>Free tools for students · First version</span></div></footer>
+<script>
+  const $ = id => document.getElementById(id);
+  $('gradeBtn').addEventListener('click',()=>{
+    const raw=$('grades').value.trim();
+    const values=raw.split(',').map(x=>x.trim()).filter(Boolean).map(Number);
+    if(!raw||values.length===0||values.some(x=>!Number.isFinite(x))){$('gradeResult').textContent='Please enter valid numbers separated by commas.';return;}
+    const avg=values.reduce((a,b)=>a+b,0)/values.length;
+    $('gradeResult').textContent=`Your average is ${avg.toFixed(2)} (${values.length} grade${values.length===1?'':'s'}).`;
+  });
+  $('percentBtn').addEventListener('click',()=>{
+    const part=Number($('part').value),whole=Number($('whole').value);
+    if($('part').value===''||$('whole').value===''||!Number.isFinite(part)||!Number.isFinite(whole)||whole===0){$('percentResult').textContent='Enter two valid numbers. The whole cannot be zero.';return;}
+    $('percentResult').textContent=`${part} is ${(part/whole*100).toFixed(2)}% of ${whole}.`;
+  });
+  $('countBtn').addEventListener('click',()=>{
+    const value=$('examDate').value;if(!value){$('countResult').textContent='Please choose your exam date.';return;}
+    const now=new Date();now.setHours(0,0,0,0);const target=new Date(value+'T00:00:00');const days=Math.round((target-now)/86400000);
+    $('countResult').textContent=days>0?`${days} day${days===1?'':'s'} until your exam.`:days===0?'Your exam is today. Good luck!':'That date has already passed.';
+  });
+  let tasks=[];try{tasks=JSON.parse(localStorage.getItem('studyflowTasks')||'[]');if(!Array.isArray(tasks))tasks=[];}catch{tasks=[];}
+  function saveTasks(){try{localStorage.setItem('studyflowTasks',JSON.stringify(tasks));}catch{}}
+  function renderTasks(){const list=$('taskList');list.innerHTML='';if(!tasks.length){const li=document.createElement('li');li.textContent='No tasks yet. Add one above.';list.appendChild(li);return;}
+    tasks.forEach((task,index)=>{const li=document.createElement('li');const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label','Mark task complete');check.style.width='auto';check.addEventListener('change',()=>{tasks[index].done=check.checked;saveTasks();renderTasks();});const span=document.createElement('span');span.textContent=task.text;if(task.done)span.style.textDecoration='line-through';const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>{tasks.splice(index,1);saveTasks();renderTasks();});li.append(check,span,del);list.appendChild(li);});}
+  $('addTask').addEventListener('click',()=>{const text=$('taskInput').value.trim();if(!text)return;tasks.push({text,done:false});$('taskInput').value='';saveTasks();renderTasks();});$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click();});renderTasks();
+  const questions=[
+    {q:'Which SQL command is used to retrieve data from a table?',a:['INSERT','SELECT','UPDATE','DELETE'],correct:1,explain:'SELECT is used to retrieve or display data from a table.'},
+    {q:'Which SQL clause is used to filter rows?',a:['ORDER BY','GROUP BY','WHERE','JOIN'],correct:2,explain:'WHERE filters rows using a condition.'},
+    {q:'Which key uniquely identifies each row in a table?',a:['Foreign key','Primary key','Column name','Index value'],correct:1,explain:'A primary key uniquely identifies each record in a table.'},
+    {q:'Which SQL command changes existing data?',a:['UPDATE','CREATE','SELECT','INSERT'],correct:0,explain:'UPDATE changes values in existing rows.'},
+    {q:'Which function calculates an average?',a:['SUM()','COUNT()','MAX()','AVG()'],correct:3,explain:'AVG() calculates the average of numeric values.'}
+  ];let qIndex=0,answered=false;
+  function renderQuestion(){const q=questions[qIndex];$('question').textContent=q.q;$('quizFeedback').textContent='Choose an answer to check it.';$('options').innerHTML='';answered=false;q.a.forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>{if(answered)return;answered=true;$('quizFeedback').textContent=(i===q.correct?'Correct! ':'Not quite. ')+q.explain;});$('options').appendChild(b);});}
+  $('nextQuestion').addEventListener('click',()=>{qIndex=(qIndex+1)%questions.length;renderQuestion();});renderQuestion();
+</script>
+</body>
+</html>
