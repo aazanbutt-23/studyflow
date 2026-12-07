@@ -91,5 +91,44 @@
   function renderQuestion(){const q=questions[qIndex];$('question').textContent=q.q;$('quizFeedback').textContent='Choose an answer to check it.';$('options').innerHTML='';answered=false;q.a.forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>{if(answered)return;answered=true;$('quizFeedback').textContent=(i===q.correct?'Correct! ':'Not quite. ')+q.explain;});$('options').appendChild(b);});}
   $('nextQuestion').addEventListener('click',()=>{qIndex=(qIndex+1)%questions.length;renderQuestion();});renderQuestion();
 </script>
+  
+<footer class="site-footer">
+  <p>StudyFlow – Free Student Tools</p>
+
+  <nav aria-label="Footer navigation">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </nav>
+
+  <p>© 2026 StudyFlow. All rights reserved.</p>
+</footer>
+
+<style>
+  .site-footer {
+    background: #ffffff;
+    color: #183966;
+    text-align: center;
+    padding: 30px 16px;
+    border-top: 1px solid #dce3ee;
+    margin-top: 40px;
+  }
+
+  .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .site-footer nav a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>
+
 </body>
 </html>
