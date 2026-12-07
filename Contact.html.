@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | StudyFlow</title>
+  <meta name="description" content="Contact the StudyFlow team with questions, feedback or suggestions.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f7ff;
+      color: #183966;
+      line-height: 1.7;
+    }
+    header {
+      background: white;
+      padding: 20px;
+      font-size: 23px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 750px;
+      margin: 45px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 18px;
+    }
+    h1 { font-size: 34px; }
+    a { color: #2563eb; }
+    .home {
+      display: inline-block;
+      margin-top: 20px;
+      background: #2563eb;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 StudyFlow</header>
+
+  <main>
+    <h1>Contact Us</h1>
+
+    <p>We would love to hear from you!</p>
+
+    <p>If you have questions, suggestions, feedback or experience any problems while using StudyFlow, please contact us.</p>
+
+    <h2>Get in Touch</h2>
+
+    <p>Email: <strong>aazanbutt.23@gmail.com</strong></p>
+
+    <p>We aim to respond to messages as soon as possible.</p>
+
+    <h2>Feedback and Suggestions</h2>
+
+    <p>Your feedback helps us improve StudyFlow and create better tools for students.</p>
+
+    <a class="home" href="index.html">Back to Home</a>
+  </main>
+
+  <footer>© 2026 StudyFlow. All rights reserved.</footer>
+</body>
+</html>
